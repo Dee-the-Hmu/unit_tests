@@ -19,6 +19,7 @@ def test_username(user):
     ]
 )
 
+@pytest.mark.slow
 def test_username2(user, expected_name):
     assert get_username(user) == expected_name
 
@@ -30,5 +31,6 @@ def test_username2(user, expected_name):
     ]
 )
 
+@pytest.mark.hehe
 def test_userage(input, expected):
     assert get_user_age(input) == expected
