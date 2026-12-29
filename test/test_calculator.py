@@ -61,3 +61,14 @@ def numbers():
 
 def test_average1(numbers):
     assert average(numbers) == 1
+
+@pytest.mark.parametrize(
+    "input, expected",
+    [
+        ([1,1,1,1,1], 1),
+        [[2,2,2,2,2], 2],
+    ]
+)
+
+def test_average2(input, expected):
+    assert average(input) == expected
