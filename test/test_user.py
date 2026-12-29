@@ -37,9 +37,8 @@ def test_userage(input, expected):
 
 @pytest.fixture
 def names():
-    return ["Dee", "Aka", "Sophie"]
+    return ["Dee", "Aka", "Sophie", ""]
 
-@pytest.mark.skip(reason = "feature not implemented yet")
 def test_palidrome_name(names): 
     result = [is_palidrome(name) for name in names]
-    assert result == [False, True, False]
+    assert result == [False, True, False, True]
