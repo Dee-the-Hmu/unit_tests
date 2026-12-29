@@ -1,5 +1,5 @@
 import pytest
-from user import get_username, get_user_age
+from user import get_username, get_user_age, is_palidrome
 
 @pytest.fixture
 def user():
@@ -34,3 +34,12 @@ def test_username2(user, expected_name):
 @pytest.mark.hehe
 def test_userage(input, expected):
     assert get_user_age(input) == expected
+
+@pytest.fixture
+def names():
+    return ["Dee", "Aka", "Sophie"]
+
+@pytest.mark.skip(reason = "feature not implemented yet")
+def test_palidrome_name(names): 
+    result = [is_palidrome(name) for name in names]
+    assert result == [False, True, False]

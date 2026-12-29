@@ -4,3 +4,6 @@ def get_username(user):
 
 def get_user_age(user):
     return user["age"]
+
+def is_palidrome(name):
+    ...
