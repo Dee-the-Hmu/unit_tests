@@ -2,8 +2,6 @@
 import pytest
 from calculator import square, average
 
-
-
 # def test_square():
 
     # using print 
@@ -56,3 +54,10 @@ def test_average():
         average([])
 
     assert average([1,1,1,1,1]) == 1
+
+@pytest.fixture
+def numbers():
+    return [1,1,1,1,1]
+
+def test_average1(numbers):
+    assert average(numbers) == 1
