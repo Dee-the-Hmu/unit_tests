@@ -1,6 +1,6 @@
 
 import pytest
-from calculator import square
+from calculator import square, average
 
 
 
@@ -51,3 +51,8 @@ def test_str(): #******
     with pytest.raises(TypeError): #pytest's function ***if no error raise, test will fail ..... #need import pytest
         square("cat")
     
+def test_average():
+    with pytest.raises(ValueError):
+        average([])
+
+    assert average([1,1,1,1,1]) == 1
