@@ -9,3 +9,11 @@ def register_user(email, email_service):
 def get_username(user_id, user_service):
     return user_service.find_user(user_id)["name"]
 
+def get_name():
+    return "Real Name"
+
+def welcome_message():
+    return f"Welcome, {get_name()}!"
+
+
+
