@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Response, Cookie
 
 app = FastAPI()
 
@@ -23,3 +23,19 @@ def private_route(authorization: str | None = Header(default=None)):
 
     return {"message": "Welcome"}
 
+# Response = HTTP response sent back to the client
+@app.post("/login")
+def login(response: Response): 
+    response.set_cookie(key="session_id", value="abc123")
+    
+    return {"message": "Logged in"}
+
+@app.get("/profile")
+def profile(session_id: str | None = Cookie(default=None)):
+    if session_id != "abc123":
+        return {"error": "Unauthorized"}
+
+    return {"user": "Dee"}
+
+
+    
