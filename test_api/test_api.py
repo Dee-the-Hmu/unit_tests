@@ -47,4 +47,17 @@ def test_unknown_endpoint():
     assert response.status_code == 404
 
 
+def test_private_route_requires_authentication():
+    response = client.get("/private")
 
+    assert response.status_code == 401
+
+
+def test_private_route_with_testclient():
+    response = client.get(
+        "/private",
+        headers={"Authorization": "Bearer YOUR_TOKEN"}
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {"message": "Welcome"}
