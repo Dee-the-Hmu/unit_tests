@@ -32,5 +32,19 @@ def test_home_endpoint_with_testclient():
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
 
+def test_create_user():
+    response = client.post(
+        "/users",
+        params={"name": "Dee"}
+    )
+
+    assert response.status_code == 201
+    assert response.json() == {"name": "Dee"}
+
+def test_unknown_endpoint():
+    response = client.get("/does-not-exist")
+
+    assert response.status_code == 404
+
 
 
