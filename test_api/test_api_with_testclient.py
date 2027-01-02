@@ -55,7 +55,7 @@ def test_private_route_with_testclient():
 def test_profile_without_cookie():
     response = client.get("/profile")
 
-    assert response.json() == {"user": "Dee"}
+    assert response.json() == {'error': 'Unauthorized'}
 
 def test_login():
     response = client.post("/login")
