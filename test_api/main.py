@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Header, HTTPException, Response, Cookie
+from pydantic import BaseModel
 
 app = FastAPI()
 
@@ -38,4 +39,29 @@ def profile(session_id: str | None = Cookie(default=None)):
     return {"user": "Dee"}
 
 
-    
+users = {
+    1: {"id": 1, "name": "Dee"}
+}
+@app.get("/users/{user_id}")
+def get_user(user_id: int):
+    user = users.get(user_id)
+
+    if user is None:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    return user
+
+id = 2
+class UserInput(BaseModel):
+    name: str
+
+@app.post("/users-manually")
+def create_user1(user: UserInput):
+    global id
+
+    users[id] = {"id": id, "name": user.name}
+    id += 1
+
+    return users[id - 1]
+
+
