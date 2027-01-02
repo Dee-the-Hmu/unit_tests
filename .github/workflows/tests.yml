@@ -28,7 +28,7 @@ jobs:
             pip install pytest pytest-cov
 
       - name: Run tests
-        rurn: pytest
+        run: pytest
 
     
     
