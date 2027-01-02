@@ -25,7 +25,7 @@ jobs:
       # Runs your tests and displays coverage in the terminal. 
         run: | 
             python -m pip install --upgrade pip
-            pip install pytest pytest-cov requests fastapi httpx2 uvicorn
+            pip install pytest pytest-cov requests fastapi httpx2 uvicorn pytest-mock
 
       - name: Run tests
         run: pytest
